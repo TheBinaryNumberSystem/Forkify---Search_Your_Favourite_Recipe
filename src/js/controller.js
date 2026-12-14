@@ -51,12 +51,11 @@ const controlRecipes = async function () {
 
 const controlSearchResults = async function () {
   try {
-    resultsView.renderSpinner();
-    console.log(resultsView);
-
     //1) Get search query
     const query = searchView.getQuery();
     if (!query) return;
+
+    resultsView.renderSpinner();
 
     //2) Load search results
     await model.loadSearchResults(query);
@@ -68,6 +67,7 @@ const controlSearchResults = async function () {
     paginationView.render(model.state.search);
   } catch (err) {
     console.error(err);
+    resultsView.renderError();
   }
 };
 

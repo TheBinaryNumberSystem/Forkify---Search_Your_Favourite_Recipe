@@ -1,7 +1,7 @@
 import View from './View';
 // import icons from '../img/icons.svg'; //works on parcel 1
 import icons from 'url:../../img/icons.svg'; //works on parcel 2
-import { Fraction } from 'fractional';
+import { formatQuantity } from '../helpers.js';
 
 class RecipeView extends View {
   _parentElement = document.querySelector('.recipe');
@@ -120,7 +120,7 @@ ${this._data.ingredients.map(this._generateMarkupIngredient).join('')}
     >
       <span>Directions</span>
       <svg class="search__icon">
-        <use href="src/img/icons.svg#icon-arrow-right"></use>
+        <use href="${icons}#icon-arrow-right"></use>
       </svg>
     </a>
   </div>`;
@@ -133,7 +133,7 @@ ${this._data.ingredients.map(this._generateMarkupIngredient).join('')}
     <use href="${icons}#icon-check"></use>
   </svg>
   <div class="recipe__quantity">${
-    ing.quantity ? new Fraction(ing.quantity).toString() : ''
+    ing.quantity ? formatQuantity(ing.quantity) : ''
   }</div>
   <div class="recipe__description">
     <span class="recipe__unit">${ing.unit}</span>

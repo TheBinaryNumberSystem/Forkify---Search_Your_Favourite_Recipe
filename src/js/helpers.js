@@ -30,6 +30,33 @@ export const AJAX = async function (url, uploadData = undefined) {
   }
 };
 
+/**
+ * Format a numeric ingredient quantity into a readable mixed fraction string.
+ * @param {number|null|undefined} value
+ * @returns {string}
+ */
+export const formatQuantity = function (value) {
+  if (!value || Number.isNaN(value)) return '';
+
+  const sign = value < 0 ? '-' : '';
+  const abs = Math.abs(value);
+  let whole = Math.trunc(abs);
+  const rem = abs - whole;
+
+  if (rem < 1e-4) return `${sign}${whole}`;
+
+  for (let den = 2; den <= 20; den++) {
+    const num = Math.round(rem * den);
+    if (Math.abs(rem - num / den) < 0.005) {
+      if (num === 0) return `${sign}${whole}`;
+      if (num === den) return `${sign}${whole + 1}`;
+      return whole > 0 ? `${sign}${whole} ${num}/${den}` : `${sign}${num}/${den}`;
+    }
+  }
+
+  return `${sign}${Number(abs.toFixed(2))}`;
+};
+
 /*
 export const getJSON = async function (url) {
   try {
